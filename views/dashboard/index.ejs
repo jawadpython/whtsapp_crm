@@ -1,0 +1,118 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content">
+      <div id="pageAlert"></div>
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">Total Leads</div>
+            <div class="stat-value" id="statTotalLeads">—</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">New Leads (7d)</div>
+            <div class="stat-value" id="statNewLeads">—</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">Conversion Rate</div>
+            <div class="stat-value" id="statConversion">—</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">Unread Messages</div>
+            <div class="stat-value" id="statUnread">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">Overdue Tasks</div>
+            <div class="stat-value" id="statOverdue">—</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-label">Won / Lost</div>
+            <div class="stat-value" id="statWonLost">—</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <a href="/inbox" class="text-decoration-none">
+            <div class="stat-card">
+              <div class="stat-label">Open Inbox</div>
+              <div class="stat-value text-primary" style="font-size:1.1rem">Go to Inbox →</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <a href="/tasks" class="text-decoration-none">
+            <div class="stat-card">
+              <div class="stat-label">View Tasks</div>
+              <div class="stat-value text-primary" style="font-size:1.1rem">Manage Tasks →</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card app-card h-100">
+            <div class="card-header"><h2 class="card-title">Pipeline</h2></div>
+            <div class="card-body" id="pipelineChart"></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card app-card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h2 class="card-title mb-0">Recent Messages</h2>
+              <a href="/inbox" class="btn btn-sm btn-outline-primary">Open Inbox</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table app-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Lead</th>
+                    <th>Message</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="recentMessagesBody">
+                  <tr><td colspan="3" class="text-center text-muted py-4">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card app-card mt-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h2 class="card-title mb-0">Recent Activity</h2>
+          <a href="/activities" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table app-table mb-0">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Lead</th>
+                <th>User</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivityBody">
+              <tr><td colspan="4" class="text-center text-muted py-4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

@@ -1,0 +1,81 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content inbox-page">
+      <div id="pageAlert" class="px-3 pt-3"></div>
+      <div class="inbox-layout">
+        <nav class="inbox-account-tabs" id="inboxAccountTabs" aria-label="WhatsApp accounts">
+          <div class="text-center text-muted py-3 small px-1">Loading...</div>
+        </nav>
+        <div class="inbox-sidebar">
+          <div class="inbox-sidebar-header">
+            <input type="search" class="form-control form-control-sm" id="inboxSearch" placeholder="Search conversations...">
+            <div class="d-flex gap-2 mt-2 flex-wrap">
+              <select class="form-select form-select-sm" id="inboxStatusFilter">
+                <option value="">All statuses</option>
+              </select>
+              <select class="form-select form-select-sm" id="inboxAssigneeFilter">
+                <option value="">All agents</option>
+                <option value="mine">My leads</option>
+                <option value="unassigned">Unassigned</option>
+              </select>
+            </div>
+            <div class="form-check form-check-sm mt-2">
+              <input class="form-check-input" type="checkbox" id="inboxUnreadOnly">
+              <label class="form-check-label small" for="inboxUnreadOnly">Unread only</label>
+            </div>
+          </div>
+          <div class="inbox-conversation-list" id="conversationList">
+            <div class="text-center text-muted py-4">Loading...</div>
+          </div>
+          <div class="inbox-sidebar-footer" id="inboxPagination"></div>
+        </div>
+        <div class="inbox-chat" id="inboxChat">
+          <div class="inbox-empty-state">
+            <i class="bi bi-chat-left-text display-4 text-muted"></i>
+            <p class="text-muted mt-3">Select a conversation to start</p>
+          </div>
+        </div>
+        <div class="inbox-details d-none" id="inboxDetails">
+          <div class="inbox-details-header">
+            <h3 class="h6 mb-0" id="detailLeadName">Lead</h3>
+            <a href="#" id="detailLeadLink" class="small">Open profile</a>
+          </div>
+          <div class="inbox-details-body">
+            <div class="mb-3">
+              <label class="form-label small">Status</label>
+              <select class="form-select form-select-sm" id="detailStatus"></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small">Assignee</label>
+              <select class="form-select form-select-sm" id="detailAssignee">
+                <option value="">Unassigned</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small">Labels</label>
+              <div id="detailLabels" class="d-flex flex-wrap gap-1 mb-2"></div>
+              <select class="form-select form-select-sm" id="detailLabelAdd">
+                <option value="">Add label...</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small">Notes</label>
+              <div id="detailNotes" class="notes-list mb-2"></div>
+              <textarea class="form-control form-control-sm" id="detailNoteInput" rows="2" placeholder="Add a note..."></textarea>
+              <button class="btn btn-sm btn-outline-primary mt-2" id="detailNoteBtn" type="button">Add Note</button>
+            </div>
+            <div>
+              <label class="form-label small">Quick Task</label>
+              <input class="form-control form-control-sm mb-2" id="detailTaskTitle" placeholder="Follow up...">
+              <button class="btn btn-sm btn-outline-secondary w-100" id="detailTaskBtn" type="button">Create Task</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

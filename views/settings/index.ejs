@@ -1,0 +1,126 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content">
+      <div id="pageAlert"></div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Profile</h2></div>
+            <div class="card-body" id="profilePanel">Loading...</div>
+          </div>
+          <div class="card app-card mt-4">
+            <div class="card-header"><h2 class="card-title">Change Password</h2></div>
+            <div class="card-body">
+              <form id="passwordForm">
+                <div class="mb-3">
+                  <label class="form-label" for="currentPassword">Current Password</label>
+                  <input type="password" class="form-control" id="currentPassword" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="newPassword">New Password</label>
+                  <input type="password" class="form-control" id="newPassword" required minlength="8">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="confirmPassword">Confirm Password</label>
+                  <input type="password" class="form-control" id="confirmPassword" required minlength="8">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h2 class="card-title mb-0">WhatsApp Accounts</h2>
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-sm btn-outline-primary d-none" id="downloadAllMediaBtn" type="button">Download All Media</button>
+                <button class="btn btn-sm btn-outline-danger d-none" id="clearAndReimportBtn" type="button">Clear &amp; Re-import All</button>
+                <button class="btn btn-sm btn-primary" id="addWhatsAppAccountBtn" type="button">Add Account</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="text-muted small mb-3">Connect multiple WhatsApp numbers. All leads merge by phone — choose which line to reply from in Inbox.</p>
+              <div id="waAccountsList" class="d-flex flex-column gap-3">Loading accounts...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 mt-0">
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Business Hours</h2></div>
+            <div class="card-body">
+              <form id="businessForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="bizStart">Start</label>
+                    <input class="form-control" id="bizStart" type="time">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bizEnd">End</label>
+                    <input class="form-control" id="bizEnd" type="time">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="bizTimezone">Timezone</label>
+                    <input class="form-control" id="bizTimezone">
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="bizAfterHours">
+                      <label class="form-check-label" for="bizAfterHours">After-hours auto-reply</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="bizAfterHoursMsg">After-hours message</label>
+                    <textarea class="form-control" id="bizAfterHoursMsg" rows="2"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Save Business Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h2 class="card-title mb-0">Automations</h2>
+              <button class="btn btn-sm btn-outline-primary" id="addAutomationBtn" type="button">Add Rule</button>
+            </div>
+            <div class="card-body">
+              <form id="automationSettingsForm" class="mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="autoContacted">
+                  <label class="form-check-label" for="autoContacted">Auto-set CONTACTED on new inbound message</label>
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-primary mt-2">Save Automation Settings</button>
+              </form>
+              <div id="automationRulesList" class="small">Loading rules...</div>
+            </div>
+          </div>
+          <div class="card app-card mt-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h2 class="card-title mb-0">Labels</h2>
+              <button class="btn btn-sm btn-outline-primary" id="addLabelBtn" type="button">Add Label</button>
+            </div>
+            <div class="card-body" id="labelsList">Loading...</div>
+          </div>
+          <div class="card app-card mt-4" id="pipelineStages">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h2 class="card-title mb-0">Pipeline Stages</h2>
+              <button class="btn btn-sm btn-outline-primary d-none" id="addPipelineStageBtn" type="button">Add Stage</button>
+            </div>
+            <div class="card-body">
+              <p class="text-muted small">Customize kanban column names, colors, and order. Mark stages as Won/Lost for conversion stats.</p>
+              <div id="pipelineStagesList" class="small">Loading stages...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

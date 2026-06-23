@@ -1,0 +1,10 @@
+node_modules/
+.env
+logs/
+.wwebjs_auth/
+uploads/
+.DS_Store
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm

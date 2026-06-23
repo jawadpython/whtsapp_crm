@@ -1,0 +1,36 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content">
+      <div id="pageAlert"></div>
+      <div class="row g-4 mb-4" id="reportsStats">
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Total Leads</div><div class="stat-value" id="rptTotal">—</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">New (30d)</div><div class="stat-value" id="rptNew">—</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Conversion</div><div class="stat-value" id="rptConversion">—</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Avg Response</div><div class="stat-value" id="rptResponse">—</div></div></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Pipeline Breakdown</h2></div>
+            <div class="card-body" id="rptPipeline"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Agent Performance</h2></div>
+            <div class="table-responsive">
+              <table class="table app-table mb-0">
+                <thead><tr><th>Agent</th><th>Leads</th><th>Messages (30d)</th></tr></thead>
+                <tbody id="rptAgents"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

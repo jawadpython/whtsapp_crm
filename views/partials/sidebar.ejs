@@ -1,0 +1,42 @@
+<aside class="app-sidebar" id="appSidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-whatsapp"></i></div>
+    <div>
+      <div class="brand-title">Synet CRM</div>
+      <div class="brand-subtitle">WhatsApp CRM</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="/" class="sidebar-link <%= activeNav === 'dashboard' ? 'active' : '' %>">
+      <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+    </a>
+    <a href="/inbox" class="sidebar-link <%= activeNav === 'inbox' ? 'active' : '' %>">
+      <i class="bi bi-chat-dots"></i><span>Inbox</span>
+      <span class="sidebar-badge d-none" id="sidebarUnreadBadge">0</span>
+    </a>
+    <a href="/pipeline" class="sidebar-link <%= activeNav === 'pipeline' ? 'active' : '' %>">
+      <i class="bi bi-kanban"></i><span>Pipeline</span>
+    </a>
+    <a href="/leads" class="sidebar-link <%= activeNav === 'leads' ? 'active' : '' %>">
+      <i class="bi bi-people"></i><span>Leads</span>
+    </a>
+    <a href="/tasks" class="sidebar-link <%= activeNav === 'tasks' ? 'active' : '' %>">
+      <i class="bi bi-check2-square"></i><span>Tasks</span>
+    </a>
+    <a href="/templates" class="sidebar-link <%= activeNav === 'templates' ? 'active' : '' %>">
+      <i class="bi bi-chat-quote"></i><span>Templates</span>
+    </a>
+    <a href="/reports" class="sidebar-link <%= activeNav === 'reports' ? 'active' : '' %>">
+      <i class="bi bi-bar-chart"></i><span>Reports</span>
+    </a>
+    <a href="/activities" class="sidebar-link <%= activeNav === 'activities' ? 'active' : '' %>">
+      <i class="bi bi-clock-history"></i><span>Activities</span>
+    </a>
+    <a href="/users" class="sidebar-link <%= activeNav === 'users' ? 'active' : '' %>">
+      <i class="bi bi-person-badge"></i><span>Team</span>
+    </a>
+    <a href="/settings" class="sidebar-link <%= activeNav === 'settings' ? 'active' : '' %>">
+      <i class="bi bi-gear"></i><span>Settings</span>
+    </a>
+  </nav>
+</aside>

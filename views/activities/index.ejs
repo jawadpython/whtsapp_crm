@@ -1,0 +1,33 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content">
+      <div id="pageAlert"></div>
+      <div class="card app-card">
+        <div class="card-header">
+          <h2 class="card-title mb-0">Activity Timeline</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table app-table mb-0">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Lead</th>
+                <th>User</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesTableBody">
+              <tr><td colspan="5" class="text-center text-muted py-4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" id="activitiesPagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

@@ -1,0 +1,79 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content" id="leadDetailRoot" data-lead-id="<%= leadId %>">
+      <div id="pageAlert"></div>
+      <div class="mb-3">
+        <a href="/leads" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Leads</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Lead Info</h2></div>
+            <div class="card-body" id="leadInfoPanel">Loading...</div>
+          </div>
+          <div class="card app-card mt-4">
+            <div class="card-header"><h2 class="card-title">Update Lead</h2></div>
+            <div class="card-body">
+              <form id="leadUpdateForm">
+                <div class="mb-3">
+                  <label class="form-label" for="editName">Name</label>
+                  <input class="form-control" id="editName">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="editEmail">Email</label>
+                  <input type="email" class="form-control" id="editEmail">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="editCompany">Company</label>
+                  <input class="form-control" id="editCompany">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="editAssignee">Assignee</label>
+                  <select class="form-select" id="editAssignee">
+                    <option value="">Unassigned</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="editStatus">Status</label>
+                  <select class="form-select" id="editStatus">
+                  </select>
+                </div>
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                  <button type="button" class="btn btn-outline-danger" id="deleteLeadBtn">Delete Lead</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card app-card mt-4">
+            <div class="card-header"><h2 class="card-title">Notes</h2></div>
+            <div class="card-body">
+              <div id="notesPanel" class="mb-3"></div>
+              <textarea class="form-control mb-2" id="noteInput" rows="2" placeholder="Add internal note..."></textarea>
+              <button class="btn btn-sm btn-outline-primary" id="addNoteBtn" type="button">Add Note</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card app-card">
+            <div class="card-header"><h2 class="card-title">Message History</h2></div>
+            <div class="messages-panel" id="messagesPanel">
+              <div class="text-center text-muted py-4">Loading messages...</div>
+            </div>
+            <div class="card-footer border-top">
+              <div class="input-group">
+                <textarea class="form-control" id="composeInput" rows="1" placeholder="Send WhatsApp message..."></textarea>
+                <button class="btn btn-primary" id="sendMessageBtn" type="button">Send</button>
+              </div>
+            </div>
+            <div class="card-footer" id="messagesPagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>

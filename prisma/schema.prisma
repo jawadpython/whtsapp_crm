@@ -1,0 +1,291 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  AGENT
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum WhatsAppSessionStatus {
+  DISCONNECTED
+  QR_PENDING
+  CONNECTING
+  READY
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  name         String
+  role         UserRole  @default(AGENT)
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  assignedLeads    Lead[]            @relation("AssignedLeads")
+  leadNotes        LeadNote[]
+  activities       Activity[]
+  createdTemplates MessageTemplate[] @relation("CreatedTemplates")
+  assignedTasks    Task[]            @relation("AssignedTasks")
+  createdTasks     Task[]            @relation("CreatedTasks")
+
+  @@index([deletedAt])
+  @@index([isActive, deletedAt])
+  @@map("users")
+}
+
+model Lead {
+  id            Int        @id @default(autoincrement())
+  phone         String     @unique
+  name          String?
+  email         String?
+  company       String?
+  status        String     @default("NEW")
+  source        String     @default("whatsapp")
+  assignedToId    Int?  @map("assigned_to_id")
+  replySessionId  Int?  @map("reply_session_id")
+  lastMessageAt   DateTime? @map("last_message_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  assignedTo   User?            @relation("AssignedLeads", fields: [assignedToId], references: [id], onDelete: SetNull)
+  replySession WhatsAppSession? @relation("LeadReplySession", fields: [replySessionId], references: [id], onDelete: SetNull)
+  messages   Message[]
+  notes      LeadNote[]
+  activities Activity[]
+  labels     LeadLabel[]
+  tasks      Task[]
+
+  @@index([status, deletedAt])
+  @@index([createdAt, deletedAt])
+  @@index([lastMessageAt, deletedAt])
+  @@index([assignedToId, deletedAt])
+  @@index([name])
+  @@index([company])
+  @@map("leads")
+}
+
+model Message {
+  id                Int              @id @default(autoincrement())
+  leadId            Int              @map("lead_id")
+  whatsappMessageId String           @unique @map("whatsapp_message_id")
+  direction         MessageDirection
+  body              String?
+  mediaType         String?          @map("media_type")
+  mediaUrl          String?          @map("media_url")
+  isRead            Boolean          @default(false) @map("is_read")
+  messageTimestamp    DateTime         @map("message_timestamp")
+  whatsappSessionId   Int?             @map("whatsapp_session_id")
+  createdAt           DateTime         @default(now()) @map("created_at")
+  updatedAt           DateTime         @updatedAt @map("updated_at")
+  deletedAt           DateTime?        @map("deleted_at")
+
+  lead            Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  whatsappSession WhatsAppSession? @relation(fields: [whatsappSessionId], references: [id], onDelete: SetNull)
+
+  @@index([leadId, messageTimestamp, deletedAt])
+  @@index([whatsappSessionId, deletedAt])
+  @@index([direction, isRead, deletedAt])
+  @@index([createdAt, deletedAt])
+  @@map("messages")
+}
+
+model LeadNote {
+  id        Int       @id @default(autoincrement())
+  leadId    Int       @map("lead_id")
+  userId    Int       @map("user_id")
+  content   String
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([leadId, deletedAt])
+  @@index([userId, deletedAt])
+  @@index([createdAt, deletedAt])
+  @@map("lead_notes")
+}
+
+model Label {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  color     String    @default("#2563eb")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  leads LeadLabel[]
+
+  @@index([deletedAt])
+  @@map("labels")
+}
+
+model PipelineStage {
+  id        Int       @id @default(autoincrement())
+  key       String    @unique
+  name      String
+  color     String    @default("#2563eb")
+  sortOrder Int       @default(0) @map("sort_order")
+  isWon     Boolean   @default(false) @map("is_won")
+  isLost    Boolean   @default(false) @map("is_lost")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([isActive, deletedAt, sortOrder])
+  @@map("pipeline_stages")
+}
+
+model LeadLabel {
+  leadId    Int      @map("lead_id")
+  labelId   Int      @map("label_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  lead  Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  label Label @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([leadId, labelId])
+  @@index([labelId])
+  @@map("lead_labels")
+}
+
+model MessageTemplate {
+  id          Int       @id @default(autoincrement())
+  title       String
+  body        String
+  category    String?
+  isActive    Boolean   @default(true) @map("is_active")
+  createdById Int?      @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  createdBy User? @relation("CreatedTemplates", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([isActive, deletedAt])
+  @@map("message_templates")
+}
+
+model Task {
+  id           Int          @id @default(autoincrement())
+  leadId       Int          @map("lead_id")
+  assignedToId Int?         @map("assigned_to_id")
+  title        String
+  dueAt        DateTime?    @map("due_at")
+  completedAt  DateTime?    @map("completed_at")
+  status       TaskStatus   @default(PENDING)
+  priority     TaskPriority @default(MEDIUM)
+  createdById  Int?         @map("created_by_id")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+  deletedAt    DateTime?    @map("deleted_at")
+
+  lead       Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  assignedTo User? @relation("AssignedTasks", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy  User? @relation("CreatedTasks", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([leadId, deletedAt])
+  @@index([assignedToId, status, deletedAt])
+  @@index([dueAt, status, deletedAt])
+  @@map("tasks")
+}
+
+model AutomationRule {
+  id          Int       @id @default(autoincrement())
+  name        String
+  trigger     String
+  triggerData Json?     @map("trigger_data")
+  action      String
+  actionData  Json?     @map("action_data")
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  @@index([isActive, deletedAt])
+  @@map("automation_rules")
+}
+
+model AppSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}
+
+model Activity {
+  id          Int       @id @default(autoincrement())
+  leadId      Int?      @map("lead_id")
+  userId      Int?      @map("user_id")
+  type        String
+  description String
+  metadata    Json?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  lead Lead? @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt, deletedAt])
+  @@index([leadId, deletedAt])
+  @@index([userId, deletedAt])
+  @@index([type, deletedAt])
+  @@map("activities")
+}
+
+model WhatsAppSession {
+  id              Int                   @id @default(autoincrement())
+  sessionKey      String                @unique @map("session_key")
+  displayName     String?               @map("display_name")
+  phoneNumber     String?               @map("phone_number")
+  status          WhatsAppSessionStatus @default(DISCONNECTED)
+  isActive        Boolean               @default(true) @map("is_active")
+  lastConnectedAt DateTime?             @map("last_connected_at")
+  lastQrAt        DateTime?             @map("last_qr_at")
+  reconnectCount  Int                   @default(0) @map("reconnect_count")
+  metadata        Json?
+  createdAt       DateTime              @default(now()) @map("created_at")
+  updatedAt       DateTime              @updatedAt @map("updated_at")
+  deletedAt       DateTime?             @map("deleted_at")
+
+  replyLeads Lead[]    @relation("LeadReplySession")
+  messages   Message[]
+
+  @@index([status, deletedAt])
+  @@index([isActive, deletedAt])
+  @@index([lastConnectedAt, deletedAt])
+  @@map("whatsapp_sessions")
+}

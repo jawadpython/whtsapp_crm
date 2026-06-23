@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content pipeline-page">
+      <div id="pageAlert"></div>
+      <div class="pipeline-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="text-muted small mb-0" id="pipelineToolbarHint">All WhatsApp accounts in one pipeline — one card per phone number.</p>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-sm btn-outline-primary d-none" id="pipelineManageBtn">
+            <i class="bi bi-sliders"></i> Manage Pipeline
+          </button>
+          <button type="button" class="btn btn-sm btn-primary d-none" id="pipelineManageDoneBtn">
+            <i class="bi bi-check-lg"></i> Done Editing
+          </button>
+        </div>
+      </div>
+      <div class="pipeline-board-wrap">
+        <div class="pipeline-board" id="pipelineBoard">
+          <div class="text-center text-muted py-5">Loading pipeline...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lead-chat-float d-none" id="leadChatFloat" aria-hidden="true">
+  <div class="lead-chat-backdrop" id="leadChatBackdrop"></div>
+  <aside class="lead-chat-panel" role="dialog" aria-labelledby="leadChatLeadName">
+    <div class="lead-chat-header">
+      <div class="lead-chat-header-info">
+        <h2 class="lead-chat-title h6 mb-0" id="leadChatLeadName">Lead</h2>
+        <div class="small text-muted" id="leadChatLeadPhone"></div>
+        <div class="small text-primary mt-1">Account: <span id="leadChatAccount">WhatsApp</span></div>
+      </div>
+      <button type="button" class="btn btn-sm btn-light lead-chat-close" id="leadChatCloseBtn" aria-label="Close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="lead-chat-toolbar">
+      <label class="form-label small mb-1" for="leadChatStatus">Pipeline stage</label>
+      <div class="d-flex gap-2 align-items-center">
+        <select class="form-select form-select-sm" id="leadChatStatus"></select>
+        <a href="#" class="small text-nowrap" id="leadChatProfileLink">Profile</a>
+      </div>
+    </div>
+    <div class="lead-chat-messages" id="leadChatMessages"></div>
+    <div class="lead-chat-compose" id="leadChatCompose"></div>
+  </aside>
+</div>
+
+<%- include('../partials/scripts', { pageScripts: ['/js/leadChatPanel.js', '/js/pipeline.js'] }) %>

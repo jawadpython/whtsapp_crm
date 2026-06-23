@@ -1,0 +1,94 @@
+<%- include('../partials/head', { title }) %>
+<div class="app-shell">
+  <%- include('../partials/sidebar', { activeNav }) %>
+  <div class="app-main">
+    <%- include('../partials/topbar', { title }) %>
+    <div class="app-content">
+      <div id="pageAlert"></div>
+      <div class="card app-card">
+        <div class="card-header">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label" for="searchInput">Search</label>
+              <input type="search" class="form-control" id="searchInput" placeholder="Phone, name, email, company">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="statusFilter">Status</label>
+              <select class="form-select" id="statusFilter">
+                <option value="">All statuses</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="sourceFilter">Source</label>
+              <select class="form-select" id="sourceFilter">
+                <option value="">All sources</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-primary" id="createLeadBtn" type="button">
+                <i class="bi bi-plus-lg"></i> New Lead
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table app-table mb-0">
+            <thead>
+              <tr>
+                <th>Lead</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Assignee</th>
+                <th>Source</th>
+                <th>Messages</th>
+                <th>Last Activity</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+              <tr><td colspan="8" class="text-center text-muted py-4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer" id="leadsPagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="leadModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="leadForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="leadModalTitle">New Lead</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="leadPhone">Phone *</label>
+            <input class="form-control" id="leadPhone" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="leadName">Name</label>
+            <input class="form-control" id="leadName">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="leadEmail">Email</label>
+            <input type="email" class="form-control" id="leadEmail">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="leadCompany">Company</label>
+            <input class="form-control" id="leadCompany">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('../partials/scripts', { pageScript }) %>
